@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Pregunta importante 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: pink;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: clamp(1.8rem, 6vw, 3rem);
+    color: #b30059;
+    margin-bottom: 30px;
+}
+
+button {
+    padding: 18px 35px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#si {
+    background: #ff4da6;
+    color: white;
+}
+
+#no {
+    background: #555;
+    color: white;
+    position: absolute;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+    <h1>¿Quieres ser mi novia? 💕</h1>
+    <button id="si" onclick="acepta()">Sí 💖</button>
+    <button id="no"
+        onclick="irSegura()"
+        ontouchstart="moverNo()"
+        onmouseover="moverNo()">
+        No 😢
+    </button>
+</div>
+
+<script>
+function moverNo() {
+    const no = document.getElementById("no");
+
+    const maxX = window.innerWidth - no.offsetWidth - 10;
+    const maxY = window.innerHeight - no.offsetHeight - 10;
+
+    no.style.left = Math.random() * maxX + "px";
+    no.style.top = Math.random() * maxY + "px";
+}
+
+function irSegura() {
+    // 👇 AHORA VA AL HTML NUEVO
+    window.location.href = "duda.html";
+}
+
+function acepta() {
+    window.location.href = "si.html";
+}
+</script>
+</body>
+</html>
